@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamese Occupational Therapy</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fdf7f5;
+      color: #003060;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      padding: 5px 15px;
+      background: white;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img {
+      width: 160px;
+    }
+
+    /* NAVIGATION */
+    .nav {
+      margin-left: auto;
+      position: relative;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      align-items: center;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 600;
+      padding: 8px 4px;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      list-style: none;
+      margin-top: 8px;
+    }
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    .dropdown-menu li a {
+      color: #0f172a;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 4px;
+      display: block;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      margin-left: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #fff;
+        position: absolute;
+        right: 0;
+        top: 60px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        width: 200px;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .btn {
+      background: #c2187a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    /* CONTENT */
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 0px;
+    }
+
+    .about-hot {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    /* THERAPIST SECTION */
+    #therapist {
+      display: flex;
+      gap: 20px;
+    }
+    #therapist img {
+      width: 180px;
+      height: auto;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 760px) {
+      #therapist {
+        flex-direction: column;
+        text-align: center;
+      }
+      #therapist img {
+        margin: 0 auto;
+      }
+    }
+
+    /* GRID */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .mission-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* CONTACT FORM */
+    .contact-box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    textarea {
+      height: 140px;
+      resize: none;
+    }
+    .btn-submit {
+      margin-top: 15px;
+      background: #c2187a;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      width: 100%;
+    }
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="images/logo.png" alt="Hamese OT Logo" />
+  </div>
+
+  <nav class="nav">
+    <ul class="nav-links">
+      <li class="dropdown">
+        <a href="#about-title" class="nav-link">About ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="#about-title">About Hamese OT</a></li>
+          <li><a href="#therapist-title">About Therapist</a></li>
+          <li><a href="#our-mission-title">Our Mission</a></li>
+        </ul>
+      </li>
+      <li><a href="#Who-we-serve-title" class="nav-link">Services</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Helping You Reach Your Potential, One Step at a Time.</h1>
+  <a href="#contact" class="btn">Book an Appointment</a>
+</div>
+
+<section>
+
+  <h2>About Hamese Occupational Therapy</h2>
+
+  <div class="about-hot" id="about-title">
+    <h3>Hamese Occupational Therapy</h3>
+    <p>At Hamese Occupational Therapy, we believe every person deserves the opportunity to live a meaningful, independent, and fulfilling life. Our practice is dedicated to helping children, adults, and families overcome challenges, build essential skills, and reach their full potential—one step at a time.</p>
+
+    <p>We provide evidence-based, compassionate, and personalised therapy that empowers our clients to thrive in their daily lives. Our approach is holistic, client-centred, and rooted in the belief that with the right support, everyone can participate fully in the activities that matter most to them.</p>
+  </div>
+
+  <div class="about-hot" id="therapist-title">
+    <h3>Therapist</h3>
+
+    <div id="therapist">
+      <img src="images/therapist.jpeg" alt="Mmasutane Hamese" />
+
+      <p>
+        Mmasutane Hamese is a registered occupational therapist with 7 years of clinical experience, dedicated to delivering high-quality, evidence-based therapy to children and adults.<br><br>
+        She completed her Bachelor of Science in Occupational Therapy at the University of the Witwatersrand in 2018, where she developed a strong foundation in paediatrics, neurology, physical rehabilitation, and community-based care. She further advanced her expertise by completing a Postgraduate Diploma in Public Health, strengthening her understanding of population health, service delivery, and integrated care systems.
+      </p>
+    </div>
+  </div>
+
+  <div class="about-hot" id="our-mission-title">
+    <h3>Our Mission</h3>
+    <p>To empower potential, every step—through skill-building, rehabilitation, and practical solutions that support independence, confidence, and well-being.</p>
+  </div>
+
+  <h2 id="Who-we-serve-title">Who We Serve</h2>
+
+  <div class="mission-grid">
+    <div class="mission-box">
+      <h3>Children & Families</h3>
+      <p>We help kids thrive by addressing school readiness, fine motor development, handwriting, ADHD support, sensory processing, and learning challenges. Our goal is to ensure every child has the skills they need to succeed at home, school, and in their community.</p>
+    </div>
+
+    <div class="mission-box">
+      <h3>Adults & Working Individuals</h3>
+      <p>We offer rehabilitation services for neurological and physical conditions, return-to-work programs, Functional Capacity Evaluations, and vocational rehabilitation. We support adults in regaining independence, rebuilding function, and returning to meaningful roles.</p>
+    </div>
+
+    <div class="mission-box">
+      <h3>Assistive Devices & Home Adaptation</h3>
+      <p>We provide recommendations for assistive devices and home modifications to make everyday living safer, easier, and more independent. Home visits are available on request.</p>
+    </div>
+  </div>
+
+  <h2>Why Choose Us</h2>
+
+  <div class="about-hot">
+    <ul style="margin: 6px 0 0 16px;">
+      <li>Holistic, tailored intervention plans</li>
+      <li>Warm, supportive and professional care</li>
+      <li>Evidence-based therapy with practical outcomes</li>
+      <li>A passion for making therapy practical, empowering, and accessible</li>
+    </ul>
+    <hr />
+    <p>At Hamese Occupational Therapy, we are committed to walking the journey with you—reimagining what is possible and helping you achieve your goals with confidence.</p>
+  </div>
+
+  <!-- CONTACT FORM -->
+  <h2 id="contact">Contact Us</h2>
+
+  <div class="contact-box">
+    <form action="mailto:hameseot@gmail.com" method="POST" enctype="text/plain">
+      <label>Your Name</label>
+      <input type="text" name="Name" required>
+
+      <label>Email Address</label>
+      <input type="email" name="Email" required>
+
+      <label>Phone Number</label>
+      <input type="text" name="Phone">
+
+      <label>Your Message</label>
+      <textarea name="Message" required></textarea>
+
+      <button class="btn-submit" type="submit">Send Message</button>
+    </form>
+  </div>
+
+</section>
+
+<footer>
+  © 2025 Hamese Occupational Therapy
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.querySelector('.nav-links').classList.toggle('show');
+  }
+</script>
+
+</body>
+</html>
